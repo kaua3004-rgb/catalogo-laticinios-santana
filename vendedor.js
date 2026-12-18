@@ -193,7 +193,7 @@
   }
 
   async function iniciar() {
-    if (/type=recovery/.test(location.hash)) return telaNovaSenha();
+    if (/type=(recovery|invite)/.test(location.hash)) return telaNovaSenha();
     const { data: { session } } = await sb.auth.getSession();
     if (!session) return telaLogin();
     const { data, error } = await sb.rpc("meu_perfil");
